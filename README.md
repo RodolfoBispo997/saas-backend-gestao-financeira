@@ -15,7 +15,23 @@ O projeto simula um sistema de contas financeiras onde é possível:
 
 O projeto foi estruturado utilizando os princípios de Clean Architecture e DDD:
 
-<pre> ```bash src ├── domain │ ├── entities │ ├── errors │ └── repositories ├── application │ ├── use-cases │ └── errors ├── infrastructure │ ├── database │ └── repositories ├── interfaces │ └── http │ ├── controllers │ └── middleware ``` </pre>
+```bash
+src
+├── domain
+│   ├── entities
+│   ├── errors
+│   └── repositories
+├── application
+│   ├── use-cases
+│   └── errors
+├── infrastructure
+│   ├── database
+│   └── repositories
+├── interfaces
+│   └── http
+│       ├── controllers
+│       └── middleware
+```
 
 ### 📌 Separação de responsabilidades
 
