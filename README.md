@@ -15,21 +15,7 @@ O projeto simula um sistema de contas financeiras onde é possível:
 
 O projeto foi estruturado utilizando os princípios de Clean Architecture e DDD:
 
-src
-├── domain
-│ ├── entities
-│ ├── errors
-│ └── repositories
-├── application
-│ ├── use-cases
-│ └── errors
-├── infrastructure
-│ ├── database
-│ └── repositories
-└── interfaces
-└── http
-├── controllers
-└── middleware
+<pre> ```bash src ├── domain │ ├── entities │ ├── errors │ └── repositories ├── application │ ├── use-cases │ └── errors ├── infrastructure │ ├── database │ └── repositories ├── interfaces │ └── http │ ├── controllers │ └── middleware ``` </pre>
 
 ### 📌 Separação de responsabilidades
 
@@ -101,3 +87,79 @@ http://localhost:3333
 
 
 ```
+
+🧪 Visualizar dados com Prisma Studio
+
+npx prisma studio
+
+📦 Scripts disponíveis
+
+npm run dev # inicia em modo desenvolvimento
+npm run build # compila o projeto
+npm start # inicia versão compilada
+npx prisma studio
+
+🟢 Criar Transação
+
+POST /transactions
+
+Body:
+{
+"accountId": "uuid-da-conta",
+"amount": 100,
+"type": "INCOME"
+}
+
+🔵 Buscar Conta
+GET /accounts/:id
+
+🔵 Listar Transações da Conta
+GET /accounts/:id/transactions
+
+❤️ Health Check
+GET /health
+
+🏛 Decisões Arquiteturais
+Aggregate Root
+
+A entidade Account é o Aggregate Root.
+
+As Transactions só podem ser manipuladas através da Account, garantindo:
+
+✔ Consistência do saldo
+
+✔ Não duplicidade de transações
+
+✔ Regra de saldo insuficiente
+
+Persistência do Aggregate
+
+O Repository salva o estado completo da conta:
+
+Atualiza o balance
+
+Remove transações antigas
+
+Recria com base no estado atual da entidade
+
+O banco sempre reflete exatamente o estado do domínio.
+
+Separação de erros
+
+Domain Errors → Regras de negócio
+
+Application Errors → Orquestração
+
+Middleware global → Mapeamento para HTTP
+
+🎯 Objetivo do Projeto
+
+Projeto desenvolvido com foco em:
+
+Consolidar conceitos de arquitetura limpa
+
+Demonstrar organização de código
+
+Simular estrutura de backend escalável
+
+Preparação para entrevistas técnicas
